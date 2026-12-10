@@ -102,6 +102,7 @@ vxwordlist [-s FILE] [-o FILE] [--specials CHARS] [--estimate] PATTERN
 | `-o`, `--output FILE` | no | `vxwordlist.txt` | Output file. Existing files are overwritten. |
 | `--specials CHARS` | no | `!@#$%&*?-_.+` | Character set used by `$!`. |
 | `--estimate` | no | off | Print the candidate count and approximate size, then exit without writing. |
+| `-a`, `--append` | no | off | Append the new list to the output file instead of overwrite it. |
 
 Status messages (candidate count, lines written) go to **stderr**, so the output file stays clean.
 
@@ -120,6 +121,7 @@ A token starts with `$`. Everything else is a literal and is copied unchanged.
 | `$sf` | source keyword, all lowercase | number of keywords |
 | `$Sf` | source keyword, first letter capitalized, rest lowercase | number of keywords |
 | `$SF` | source keyword, all uppercase | number of keywords |
+| `$sF` | source keyword, exactly as in source file - no mutation | number of keywords |
 | `$s%` | source keyword with all letter/digit substitutions applied, everything else lowercase | number of keywords |
 | `$sx` | source keyword in leet style: every letter independently takes each of its variants | see below |
 
@@ -277,7 +279,7 @@ Rules of thumb:
 | each `$%` | ×10 |
 | each `$l` / `$L` | ×26 |
 | each `$!` | ×12 (default) |
-| each `$sf` / `$Sf` / `$SF` / `$s%` | × number of keywords |
+| each `$sf` / `$Sf` / `$SF` / `$sF` / `$s%` | × number of keywords |
 | each `$sx` | × Σ variants of all keywords (up to 3ⁿ per keyword) |
 
 ## Design decisions and behavior
