@@ -4,7 +4,7 @@ vxwordlist
 
 Pattern-based wordlist generator for ctf and pentesting. With estimation of expected wordlist size to tailor your approach.
    
-Last updated: 11/2026
+Last updated: 12/2026
 GitHub: https://github.com/sublysis/vxwordlist
 Author: Laurent Schueller, https://sublysis.github.io
 License: MIT
